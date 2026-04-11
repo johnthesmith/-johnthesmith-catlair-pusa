@@ -1,8 +1,9 @@
 #!/bin/bash
-# Update the repository on the current branch
+# Repsitory update on the current branch
 
-# Security Warning!!! It is not recommended to run this file
-# without reviewing its contents first
+
+# Переход в родительскую директорию
+cd "$(dirname "$0")/."
 
 echo -e "\033[0;32m$(pwd)\033[0m"
 
@@ -10,4 +11,6 @@ echo -e "\033[0;32m$(pwd)\033[0m"
 [ -z "$comment" ] && comment="Auto commit"
 
 git add -A && git commit -m "$comment"
-git pull --rebase && git push
+git pull --rebase && git push origin HEAD && \
+
+echo '{ "code":"ok", "task":"push" }'
